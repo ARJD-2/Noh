@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ti 💙</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+    background: 
+    linear-gradient(rgba(0, 119, 190, 0.45), rgba(0, 119, 190, 0.45)),
+    url('foto.jpg') no-repeat center center/cover;
+    height: 100vh;
+    overflow: hidden;
+    transition: background 1s ease;
+}
+
+/* Fondo más claro cuando presiona Sí */
+body.clear-bg {
+    background: 
+    linear-gradient(rgba(0, 119, 190, 0.15), rgba(0, 119, 190, 0.15)),
+    url('foto.jpg') no-repeat center center/cover;
+}
+
+.container {
+    margin-top: 330px;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 30px;
+    border-radius: 20px;
+    display: inline-block;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    transition: all 0.8s ease;
+}
+
+/* Desaparece suave */
+.container.hide {
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+h1 {
+    color: #1e90ff;
+}
+
+.buttons {
+    margin-top: 20px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yes {
+    background-color: #1e90ff;
+    color: white;
+}
+
+#no {
+    background-color: white;
+    color: #1e90ff;
+    border: 2px solid #1e90ff;
+    margin-left: 10px;
+}
+
+#message {
+    margin-top: 20px;
+    font-weight: bold;
+    color: #0d47a1;
+    font-size: 20px;
+}
+
+/* Mensaje final elegante */
+.final-message {
+    position: absolute;
+    bottom: 120px;
+    width: 100%;
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 0 0 15px rgba(0,0,0,0.7);
+    opacity: 0;
+    transition: opacity 1s ease;
+    padding: 0 20px;
+}
+
+.final-message.show {
+    opacity: 1;
+}
+
+/* Corazones flotando */
+.heart {
+    position: fixed;
+    color: #1e90ff;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) scale(1); opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Gracias por estar 💙</h1>
+    <p>No creas que no te quiero, nunca te dejaré de querer.</p>
+
+    <div class="buttons">
+        <button id="yes">Sí 💙</button>
+        <button id="no">No 😒</button>
+    </div>
+
+    <p id="message"></p>
+</div>
+
+<script>
+let yesBtn = document.getElementById("yes");
+let noBtn = document.getElementById("no");
+let message = document.getElementById("message");
+let container = document.querySelector(".container");
+let size = 18;
+
+noBtn.addEventListener("click", function() {
+    size += 6;
+    yesBtn.style.fontSize = size + "px";
+});
+
+yesBtn.addEventListener("click", function() {
+
+    // Oculta el recuadro
+    container.classList.add("hide");
+
+    // Aclara fondo
+    document.body.classList.add("clear-bg");
+
+    // Crear mensaje elegante
+    let finalMsg = document.createElement("div");
+    finalMsg.classList.add("final-message");
+    finalMsg.innerText = "Te debo el regalo, pero hice esto para que veas que me importas, sinvergüenza 💙. Aquí una de las primeras fotos.";
+    document.body.appendChild(finalMsg);
+
+    setTimeout(() => {
+        finalMsg.classList.add("show");
+    }, 400);
+});
+
+/* Corazones flotando */
+setInterval(function(){
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerText = "💙";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+
+}, 500);
+</script>
+
+</body>
+</html>
